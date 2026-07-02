@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Palette system — all brand colours are driven by CSS variables (space-
+ * separated RGB channels so Tailwind's /opacity utilities keep working).
+ * Switch palettes by setting `data-palette` on <html>. Default = "brass".
+ */
+:root,
+[data-palette="brass"] {
+  --ink: 18 22 28;
+  --ivory: 246 242 236;
+  --stone: 230 225 214;
+  --brass: 169 139 93;
+  --brass-light: 200 177 136;
+  --surface: 243 239 231;
+  --body: 87 83 77;
+  --slateborder: 231 226 216;
+  --slatenav: 111 106 98;
+  --on-accent: 18 22 28;
+}
+
+/* Zoopro (zoopro.co.uk) — charcoal + vivid blue */
+[data-palette="zoopro"] {
+  --ink: 35 39 47;
+  --ivory: 248 250 252;
+  --stone: 229 231 235;
+  --brass: 46 98 255;
+  --brass-light: 110 143 255;
+  --surface: 243 244 246;
+  --body: 75 85 99;
+  --slateborder: 229 231 235;
+  --slatenav: 107 114 128;
+  --on-accent: 255 255 255;
+}
+
+/* Letterhead navy + cream (reddish accent removed; accent derived as a
+ * lighter steel-blue so it reads on both the navy and the cream) */
+[data-palette="navy"] {
+  --ink: 27 42 74;
+  --ivory: 245 243 239;
+  --stone: 225 222 213;
+  --brass: 64 86 127;
+  --brass-light: 142 160 198;
+  --surface: 239 237 230;
+  --body: 75 80 91;
+  --slateborder: 225 222 213;
+  --slatenav: 108 113 123;
+  --on-accent: 245 243 239;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    margin: 0;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  * {
+    @apply border-slateborder;
+  }
+
+  ::selection {
+    background-color: rgb(var(--brass));
+    color: rgb(var(--on-accent));
+  }
+}
+
+@layer utilities {
+  .section-pad {
+    @apply py-24;
+  }
+}

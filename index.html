@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Citywide Housing Group — the bridge between private property ownership and the supported housing sector across the UK. Secure income. Social impact. Properties with purpose."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Citywide Housing Group — Supported Housing Specialists</title>
+    <script>
+      // Apply the colour palette before first paint (no flash).
+      // Order: ?palette= query → localStorage → default "brass".
+      (function () {
+        var ok = ["brass", "zoopro", "navy"];
+        var q = new URLSearchParams(location.search).get("palette");
+        var stored = null;
+        try { stored = localStorage.getItem("chg-palette"); } catch (e) {}
+        var p = ok.indexOf(q) > -1 ? q : ok.indexOf(stored) > -1 ? stored : "brass";
+        document.documentElement.dataset.palette = p;
+        try { localStorage.setItem("chg-palette", p); } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
